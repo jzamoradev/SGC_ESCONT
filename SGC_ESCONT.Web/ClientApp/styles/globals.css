@@ -1,0 +1,104 @@
+html,
+body {
+  /* Reset básico: elimina márgenes/padding por defecto y fija tipografía base */
+  padding: 0;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+:root {
+  /* Variables de tema (modo claro por defecto)
+     - Recomendación: usa estas variables en tus módulos CSS para que todo soporte dark mode */
+  color-scheme: light;
+
+  /* Superficies y texto (fondo general, tarjetas, texto principal y texto secundario) */
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(17, 24, 39, 0.08);
+
+  /* Marca / acento (botones, links destacados, estados activos) */
+  --brand: #16a3a3;
+  --brand-contrast: #ffffff;
+
+  /* Estilos del layout tipo BackOffice: sidebar y topbar */
+  --sidebar-bg: #1f2937;
+  --sidebar-text: #e5e7eb;
+  --sidebar-muted: rgba(229, 231, 235, 0.7);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --topbar-bg: #ffffff;
+}
+
+html,
+body {
+  /* Aplica el tema al documento (fondo y color de texto global) */
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Manual toggle: set data-theme="dark" on <html> or <body> */
+html[data-theme='dark'],
+body[data-theme='dark'] {
+  /* Modo oscuro manual (sobrescribe variables del tema claro) */
+  color-scheme: dark;
+
+  /* Superficies y texto en oscuro */
+  --bg: #0b1220;
+  --surface: #0f172a;
+  --surface-2: #111c33;
+  --text: #e5e7eb;
+  --muted: rgba(229, 231, 235, 0.72);
+  --border: rgba(229, 231, 235, 0.12);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 48px rgba(0, 0, 0, 0.55);
+
+  /* Marca / acento ajustado para fondos oscuros */
+  --brand: #22c1c3;
+  --brand-contrast: #041013;
+
+  /* Sidebar/topbar en oscuro */
+  --sidebar-bg: #0b1020;
+  --sidebar-text: #e5e7eb;
+  --sidebar-muted: rgba(229, 231, 235, 0.7);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --topbar-bg: #0f172a;
+}
+
+/* Automatic fallback if no manual theme is set */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]),
+  body:not([data-theme]) {
+    /* Si el usuario NO definió data-theme, usa el esquema del sistema operativo */
+    color-scheme: dark;
+
+    /* Variables equivalentes al modo oscuro manual */
+    --bg: #0b1220;
+    --surface: #0f172a;
+    --surface-2: #111c33;
+    --text: #e5e7eb;
+    --muted: rgba(229, 231, 235, 0.72);
+    --border: rgba(229, 231, 235, 0.12);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 48px rgba(0, 0, 0, 0.55);
+
+    --brand: #22c1c3;
+    --brand-contrast: #041013;
+    --sidebar-bg: #0b1020;
+    --sidebar-text: #e5e7eb;
+    --sidebar-muted: rgba(229, 231, 235, 0.7);
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --topbar-bg: #0f172a;
+  }
+}
+
+a {
+  /* Links heredan el color del contenedor para integrarse con el tema */
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  /* Modelo de caja consistente: evita desbordes por padding/border */
+  box-sizing: border-box;
+}
